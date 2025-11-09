@@ -1,0 +1,290 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-decoration: none;
+  background: none;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+.energy-monitor {
+  background: #110325;
+  min-height: 100vh; /* Changed from fixed height to minimum viewport height */
+  height: 1024px;
+  width: 100%;
+  /* position: fixed; */
+  position: relative;
+  top: 0;
+  left: 0;
+  /* overflow: hidden; */
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #110325; /* Match the background color with energy-monitor */
+}
+
+body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.energy-monitor,
+.energy-monitor * {
+  box-sizing: border-box;
+}
+
+.table-value {
+  position: absolute;
+  inset: 0;
+}
+.hr-value {
+  color: #fe9800;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - -115px);
+  top: 316px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.days-value {
+  color: #7bff00;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - -115px);
+  top: 262px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.kwh-value {
+  color: #07ffb1;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - -115px);
+  top: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.watt-value {
+  color: #FF5555;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - -115px);
+  top: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.hz-value {
+  color: #FF03BC;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - 190px);
+  top: 316px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.pf-value {
+  color: #03D9FF;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - 190px);
+  top: 262px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.amp-value {
+  color: #08FE00;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - 190px);
+  top: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.volt-value {
+  color: #FFDD00;
+  text-align: left;
+  font-family: "Roboto-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: calc(50% - 190px);
+  top: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.hrs {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - -24px);
+  top: 316px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.days {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - -5px);
+  top: 262px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.kwh {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - -12px);
+  top: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.w {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - -46px);
+  top: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.hz {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - 266px);
+  top: 316px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.pf {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - 265px);
+  top: 262px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.a {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - 248px);
+  top: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.v {
+  color: #a0a0a0;
+  text-align: left;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  position: absolute;
+  left: calc(50% - 248px);
+  top: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.table {
+  height: auto;
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 142px;
+  overflow: visible;
+}
+.real-time {
+  color: #59ff00;
+  text-align: center;
+  font-family: "Roboto-Regular", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 97px;
+  width: 337.96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.esp-energy-monitoring-system {
+  color: #00d4ff;
+  text-align: center;
+  font-family: "RobotoCondensed-Bold", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 37px;
+  width: 1056px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

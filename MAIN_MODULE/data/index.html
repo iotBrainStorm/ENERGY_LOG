@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="plug_icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="energy-monitor">
+    <div class="esp-energy-monitoring-system">ESP ENERGY MONITORING SYSTEM</div>
+    <div class="real-time" id="datetime">IST - 00/00/00 00:00:00</div> 
+    <img class="table" src="table.svg" />
+
+    <div class="hr-value">0.0</div>
+    <div class="days-value">0.0</div>
+    <div class="kwh-value">0.00</div>
+    <div class="watt-value">0.0</div>
+    <div class="hz-value">0.00</div>
+    <div class="pf-value">0.00</div>
+    <div class="amp-value">0.00</div>
+    <div class="volt-value">0.0</div>
+    <div class="hrs">Hrs -</div>
+    <div class="days">Days -</div>
+    <div class="kwh">kWh -</div>
+    <div class="w">W -</div>
+    <div class="hz">Hz -</div>
+    <div class="pf">PF -</div>
+    <div class="a">A -</div>
+    <div class="v">V -</div>
+  </div>
+  
+  <script>
+    function updateDateTime() {
+        const now = new Date();
+        const date = now.toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: '2-digit',
+            year: '2-digit'
+        });
+        const time = now.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+        
+        document.getElementById('datetime').textContent = `IST - ${date} ${time}`;
+    }
+
+    // Update immediately and then every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+</script>
+
+<script>
+  // ... existing updateDateTime function and call ...
+
+  function updateSensorValues() {
+      fetch("/sensor.json")
+          .then(response => response.json())
+          .then(data => {
+              document.querySelector('.volt-value').textContent = data.voltage;
+              document.querySelector('.amp-value').textContent = data.current;
+              document.querySelector('.watt-value').textContent = data.power;
+              document.querySelector('.kwh-value').textContent = data.energy;
+              document.querySelector('.hz-value').textContent = data.frequency;
+              document.querySelector('.pf-value').textContent = data.pf;
+              document.querySelector('.days-value').textContent = data.days;
+              document.querySelector('.hr-value').textContent = data.uptime;
+          })
+          .catch(error => console.error('Error:', error));
+  }
+
+  // Update sensor values every second
+  updateSensorValues();
+  setInterval(updateSensorValues, 1000);
+</script>
+</body>
+</html>
